@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: eventza-preview
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci
+    startCommand: npm run migrate && npm start
+    autoDeployTrigger: 'off'
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: eventza-preview-db
+          property: connectionString
+databases:
+  - name: eventza-preview-db
+    databaseName: eventza
+    plan: free
+    region: singapore
+    ipAllowList: []
