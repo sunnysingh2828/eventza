@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Eventza — book every detail of your celebration in one place." />
+  <title>Eventza — Celebrate beautifully</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav"><a class="brand" href="#home" aria-label="Eventza home"><span class="brand-mark">E</span>Eventza</a><nav><a href="#explore">Explore Events</a><a href="#venues">Venues</a><a href="#services">Services</a><a href="#offers">Offers</a><a href="#about">About Us</a></nav><div class="nav-actions"><button class="login">Login</button><a class="btn gold small" href="#planner">Plan My Event</a></div><button class="menu" aria-label="Open navigation">☰</button></header>
+
+  <main id="home">
+    <section class="hero"><div class="hero-art" aria-hidden="true"><div class="moon"></div><div class="lantern l1"></div><div class="lantern l2"></div><div class="lantern l3"></div><div class="taj"><i class="dome"></i><i class="arch a1"></i><i class="arch a2"></i><i class="arch a3"></i><i class="minaret m1"></i><i class="minaret m2"></i></div><div class="flowers">✿ ✿ ✿ ✿ ✿ ✿</div></div><div class="hero-content"><p class="eyebrow">India’s celebration concierge</p><h1>Your Perfect Event,<br><em>Planned in One Place</em></h1><p class="lead">Book venues, catering, décor, photography, and everything else for your special celebration.</p><div class="searchbox" id="planner"><label><span>📍</span><small>Where</small><input id="location" value="New Delhi" aria-label="Event location"></label><label><span>▣</span><small>When</small><input id="date" type="date" aria-label="Event date"></label><label><span>♧</span><small>Guests</small><select id="guests" aria-label="Guest count"><option>100–200 guests</option><option>200–500 guests</option><option>500+ guests</option></select></label><button class="btn gold" id="search">Search Events</button></div><p class="trust">✦ Curated partners &nbsp; · &nbsp; Transparent pricing &nbsp; · &nbsp; Dedicated planning help</p></div></section>
+
+    <section class="section types" id="explore"><div class="section-head"><div><p class="eyebrow purple">Start with the occasion</p><h2>What are we celebrating?</h2></div><p>Choose an event type and see packages shaped around it.</p></div><div class="type-grid" role="list"><button class="type active" data-type="Wedding"><b>♔</b><span>Wedding</span></button><button class="type" data-type="Birthday Party"><b>✦</b><span>Birthday Party</span></button><button class="type" data-type="Anniversary"><b>♡</b><span>Anniversary</span></button><button class="type" data-type="Corporate Event"><b>▦</b><span>Corporate Event</span></button><button class="type" data-type="Baby Shower"><b>☁</b><span>Baby Shower</span></button><button class="type" data-type="Engagement"><b>◇</b><span>Engagement</span></button><button class="type" data-type="Festival Celebration"><b>☼</b><span>Festival</span></button><button class="type" data-type="Other Events"><b>＋</b><span>Other Events</span></button></div></section>
+
+    <section class="section venues" id="venues"><div class="section-head"><div><p class="eyebrow purple">Handpicked for <span id="occasion">Weddings</span></p><h2>Spaces made for memories</h2></div><a href="#venues" class="text-link">View all venues</a></div><div class="filter-row"><button class="filter active">All</button><button class="filter">Banquet hall</button><button class="filter">Heritage venue</button><button class="filter">Lawn & garden</button><button class="filter">5-star hotel</button><button class="filter">★ 4.5 & up</button></div><div class="venue-grid" id="venueGrid"></div></section>
+
+    <section class="offer" id="offers"><div><p class="eyebrow">The Eventza promise</p><h2>One booking. Every beautiful detail.</h2><p>Match your vision with verified partners, flexible packages and a single celebration dashboard.</p><div class="offer-stats"><span><b>2,500+</b>trusted partners</span><span><b>24/7</b>planning support</span><span><b>0</b>surprise fees</span></div></div><div class="offer-card"><span class="tag">FESTIVE OFFER</span><h3>Save up to ₹15,000</h3><p>on your complete celebration booking</p><button class="btn ivory" id="offerBtn">Unlock my offer</button><div class="confetti">✦ ✺ ✦</div></div></section>
+
+    <section class="section services" id="services"><div class="section-head"><div><p class="eyebrow purple">Finish the picture</p><h2>Every service, beautifully coordinated</h2></div><p>Book individual experts or add them to a complete package.</p></div><div class="service-grid" id="serviceGrid"></div></section>
+
+    <section class="section packages"><div class="section-head"><div><p class="eyebrow purple">Smart packages</p><h2>Your celebration, your way</h2></div><p id="packageLabel">Wedding recommendations</p></div><div class="package-grid" id="packageGrid"></div></section>
+    <section class="cta" id="about"><p class="eyebrow">Ready when you are</p><h2>Let’s make your next celebration effortless.</h2><button class="btn gold" id="ctaPlan">Start planning now</button></section>
+  </main>
+  <footer><a class="brand" href="#home"><span class="brand-mark">E</span>Eventza</a><p>Celebrate the moments that matter.</p><p>© 2026 Eventza. Prototype experience.</p></footer>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
