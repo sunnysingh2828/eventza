@@ -10,15 +10,17 @@ test('complete booking, permissions, collision and payment flow', {timeout:12000
  try{
   ({pool}=await import('../server/db.js'));const {app}=await import('../server/app.js');
   await db.exec(await readFile(new URL('../server/migrations/001_initial.sql',import.meta.url),'utf8'));
+  const sample=await readFile(new URL('../server/sample-listings.sql',import.meta.url),'utf8');await db.exec(sample);await db.exec(sample);
+  assert.equal((await db.query('SELECT count(*)::int n FROM listings WHERE sample=true')).rows[0].n,6);
   pool.query=async(sql,params=[])=>{const r=await db.query(sql,params);return {...r,rowCount:r.rows.length||r.affectedRows||0}};
   pool.connect=async()=>({query:pool.query,release:()=>{}});
   const customer=request.agent(app),vendor=request.agent(app),other=request.agent(app);
   for(const [client,name,role] of [[customer,'customer','customer'],[vendor,'vendor','vendor'],[other,'other','customer']]){let r=await client.post('/api/auth/register').send({name,email:`${name}@example.test`,password:'test-password-123',role});assert.equal(r.status,200,JSON.stringify(r.body));}
   const vid=(await pool.query("SELECT id FROM users WHERE email='vendor@example.test'")).rows[0].id;
   const p=await pool.query("INSERT INTO vendor_profiles(user_id,business_name,city) VALUES($1,'Sample vendor','Delhi') RETURNING id",[vid]);
-  const c=await pool.query("INSERT INTO categories(name) VALUES('Venues') RETURNING id");
+  const c=await pool.query("SELECT id FROM categories WHERE name='Venues'");
   const l=await pool.query("INSERT INTO listings(vendor_id,category_id,name,description,city,price,price_unit,capacity,status,sample) VALUES($1,$2,'Sample hall','Sample','Delhi',45000,'event',500,'approved',true) RETURNING id",[p.rows[0].id,c.rows[0].id]);const listing_id=Number(l.rows[0].id);
-  let search=await request(app).get('/api/listings?city=Delhi&budget=50000&capacity=100');assert.equal(search.status,200,JSON.stringify(search.body));assert.equal(search.body.items.length,1);
+  let search=await request(app).get('/api/listings?city=Delhi&budget=50000&capacity=100');assert.equal(search.status,200,JSON.stringify(search.body));assert.ok(search.body.items.some(item=>Number(item.id)===listing_id));
   assert.equal((await customer.get('/api/admin/overview')).status,403);
   const payload={listing_id,event_type:'Wedding',event_date:'2027-05-12',city:'Delhi',guests:150};
   assert.equal((await customer.post('/api/bookings').send({...payload,event_date:'2027-02-30'})).status,400);
